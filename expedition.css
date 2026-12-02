@@ -29,3 +29,21 @@
 .captain-photo-tagline{display:block;font-size:12px;line-height:1.8;font-weight:600}
 /* Desktop-only breathing room below the hero actions. */
 @media(min-width:1101px){.expedition-hero{height:auto;min-height:max(800px,calc(100svh - 80px));max-height:none;padding-bottom:102px}.expedition .hero .actions{padding-bottom:48px}}
+/* Program takeaways stay within each card and expand in the page flow. */
+.expedition .program-takeaways{margin:22px 0 10px;border-block:1px solid var(--line);min-width:0}
+.expedition .program-takeaways summary{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:52px;padding:14px 0;font-size:16px;font-weight:600;line-height:1.5;cursor:pointer;list-style:none}
+.expedition .program-takeaways summary::-webkit-details-marker{display:none}
+.expedition .program-takeaways>summary:after,.expedition .program-takeaways[open]>summary:after{content:none;display:none}
+.expedition .program-takeaways summary:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.takeaways-toggle{position:relative;width:16px;height:16px;flex:none}
+.takeaways-toggle:before,.takeaways-toggle:after{content:'';position:absolute;background:currentColor;left:1px;top:7px;width:14px;height:2px}
+.takeaways-toggle:after{transform:rotate(90deg)}
+.program-takeaways[open] .takeaways-toggle:after{display:none}
+.expedition .program-takeaways ul{margin:0;padding:4px 0 20px 22px;font-size:16px;line-height:1.75;overflow-wrap:break-word}
+.expedition .program-takeaways li{padding-left:4px;margin:0 0 12px}
+.expedition .program-takeaways li:last-child{margin-bottom:0}
+@media(min-width:561px){
+  .expedition .program:nth-child(-n+2){display:grid;grid-template-rows:subgrid;grid-row:span 6;row-gap:0}
+  .expedition .program:nth-child(-n+2) .program-body{display:grid;grid-template-rows:subgrid;grid-row:span 5;row-gap:0;min-width:0}
+  .expedition .program:nth-child(-n+2) .program-body>.text-link{align-self:start;justify-self:start}
+}
